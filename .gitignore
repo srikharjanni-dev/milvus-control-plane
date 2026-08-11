@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+volumes/
+milvus-control-plane.zip
+PARKEET_INTERVIEW_PROMPT.md

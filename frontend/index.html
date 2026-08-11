@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milvus Control Plane</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>⚡ Milvus Control Plane</h1>
+    <div class="header-actions">
+      <span id="refresh-timer">Auto-refresh: 30s</span>
+      <button onclick="refreshAll()">↻ Refresh</button>
+      <button onclick="openAddModal()">+ Add Cluster</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Clusters</div>
+    <div id="cluster-list"></div>
+  </aside>
+
+  <!-- Main content -->
+  <section class="content">
+    <div id="overview-cards" class="cards"></div>
+
+    <!-- Cluster detail (hidden until a cluster is selected) -->
+    <div id="cluster-detail" class="hidden">
+      <div class="detail-header">
+        <h2 id="detail-title"></h2>
+        <div class="detail-actions">
+          <button onclick="checkHealth()">Check Health</button>
+          <button class="danger" onclick="deleteCluster()">Delete</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active"  onclick="switchTab('metadata',    this)">Metadata</button>
+        <button class="tab"         onclick="switchTab('health',      this)">Health</button>
+        <button class="tab"         onclick="switchTab('collections', this)">Collections</button>
+        <button class="tab"         onclick="switchTab('components',  this)">Components</button>
+        <button class="tab"         onclick="switchTab('metrics',     this)">Metrics</button>
+        <button class="tab"         onclick="switchTab('logs',        this)">Logs</button>
+      </div>
+
+      <div id="pane-metadata"    class="tab-pane active"><table class="kv-table" id="meta-table"></table></div>
+      <div id="pane-health"      class="tab-pane"><div id="health-body"></div></div>
+      <div id="pane-collections" class="tab-pane"><div id="collections-body"></div></div>
+      <div id="pane-components"  class="tab-pane"><div id="components-body"></div></div>
+      <div id="pane-metrics"     class="tab-pane"><div id="metrics-body"></div></div>
+      <div id="pane-logs"        class="tab-pane"><div id="logs-body" class="log-viewer"></div></div>
+    </div>
+
+    <div id="empty-state" class="empty-state">
+      <p>Select a cluster from the sidebar, or add one to get started.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Add-cluster modal -->
+<div id="modal-wrap" class="modal-wrap hidden">
+  <div class="modal-overlay" onclick="closeModal()"></div>
+  <div class="modal-box">
+    <h3>Add Cluster</h3>
+    <form id="add-form" onsubmit="submitAdd(event)">
+      <div class="form-row">
+        <label>Cluster Name *</label>
+        <input type="text" name="name" required placeholder="e.g. local-standalone" />
+      </div>
+      <div class="form-row">
+        <label>Deployment Type</label>
+        <select name="deployment_type">
+          <option value="standalone">Standalone</option>
+          <option value="distributed">Distributed</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Milvus Host</label>
+        <input type="text" name="milvus_host" value="milvus" />
+      </div>
+      <div class="form-row">
+        <label>Milvus Port</label>
+        <input type="number" name="milvus_port" value="19530" />
+      </div>
+      <div class="form-row">
+        <label>Milvus Version (optional)</label>
+        <input type="text" name="milvus_version" placeholder="v2.4.x" />
+      </div>
+      <div class="form-actions">
+        <button type="button" style="background:var(--bg-hover);border:1px solid var(--border)" onclick="closeModal()">Cancel</button>
+        <button type="submit">Add</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
